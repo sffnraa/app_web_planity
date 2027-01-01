@@ -192,6 +192,7 @@ export async function persistAdaptedPlan(input: unknown): Promise<ActionResult> 
       planningSnapshot: persistedPlan.prioritySnapshot,
       studyPlan: persistedPlan,
       planActive: true,
+      planOutdated: false,
     },
     p_source_plan_id: source.id,
   });

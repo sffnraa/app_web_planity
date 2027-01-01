@@ -149,7 +149,7 @@ export default function MainExperience({ view }: { view: MainView }) {
     setData({
       ...activeData,
       remotePlanId: persisted.remotePlanId ?? activeData.remotePlanId,
-      setup: { ...activeData.setup, studyPlan: nextPlan },
+      setup: { ...activeData.setup, studyPlan: nextPlan, planOutdated: false },
     });
 
     return {

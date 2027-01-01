@@ -125,12 +125,17 @@ export function findPriorityProblems(input: LlmScheduleInput, sessions: StudySes
     );
   }
 
-  // 3. Mata kuliah yang ingin lebih diperhatikan minimal setara dengan prioritas teratas lainnya
+  // 3. Mata kuliah yang ingin lebih diperhatikan minimal setara prioritas kedua,
+  //    tetapi tidak melebihi prioritas tertinggi
   if (focus && first && sessions.length > input.courses.length) {
     const target = focus.score >= first.score ? first : (second ?? first);
     if (focus.total < target.total) {
       problems.push(
         `"${focus.name}" ingin lebih diperhatikan, tetapi hanya mendapat ${focus.total} sesi. Jumlahnya minimal sama dengan "${target.name}", yaitu ${target.total} sesi.`,
+      );
+    } else if (focus.score < first.score && focus.total > first.total) {
+      problems.push(
+        `"${focus.name}" mendapat ${focus.total} sesi, melebihi prioritas tertinggi "${first.name}" yang mendapat ${first.total} sesi. Kurangi "${focus.name}" dan tambah "${first.name}".`,
       );
     }
   }

@@ -37,6 +37,19 @@ function samePreferences(a: MainSetup, b: MainSetup) {
   return pick(a) === pick(b);
 }
 
+function toPayload(setup: MainSetup, planOutdated: boolean) {
+  return {
+    availability: setup.availability,
+    classSchedules: setup.classSchedules,
+    focusPeriods: setup.focusPeriods,
+    focusDuration: setup.focusDuration,
+    activityDensity: setup.activityDensity,
+    procrastination: setup.procrastination,
+    academicEvents: setup.academicEvents,
+    planOutdated,
+  };
+}
+
 export default function PreferenceEditor({
   data,
   onUpdated,
@@ -47,7 +60,7 @@ export default function PreferenceEditor({
   const [draft, setDraft] = useState<MainSetup>(data.setup);
   const [message, setMessage] = useState("");
   const [busyMode, setBusyMode] = useState<"idle" | "saving" | "replan" | "new-period">("idle");
-  const [choice, setChoice] = useState(false);
+  const [choice, setChoice] = useState(data.setup.planOutdated);
 
   const today = dateInTimeZone(new Date(), draft.timezone);
   const planEnded = today > data.setup.studyPlan.planningPeriod.end;
@@ -71,21 +84,36 @@ export default function PreferenceEditor({
     }
     const changed = !samePreferences(data.setup, draft);
     setBusyMode("saving");
-    const result = await savePreferences({
-      availability: draft.availability,
-      classSchedules: draft.classSchedules,
-      focusPeriods: draft.focusPeriods,
-      focusDuration: draft.focusDuration,
-      activityDensity: draft.activityDensity,
-      procrastination: draft.procrastination,
-      academicEvents: draft.academicEvents,
-    });
+    const planOutdated = changed || data.setup.planOutdated;
+    const result = await savePreferences(toPayload(draft, planOutdated));
     setBusyMode("idle");
     setMessage(result.message);
     if (!result.ok) return;
 
-    onUpdated(draft);
-    if (changed || planEnded) setChoice(true);
+    const nextSetup = { ...draft, planOutdated };
+    setDraft(nextSetup);
+    onUpdated(nextSetup);
+    if (planOutdated || planEnded) setChoice(true);
+  }
+
+  // Simpan pilihan "pertahankan jadwal" supaya tidak ditanyakan lagi saat halaman dibuka ulang
+  async function keepCurrentPlan() {
+    setChoice(false);
+    if (!data.setup.planOutdated) {
+      setMessage("Jadwal saat ini dipertahankan.");
+      return;
+    }
+    setBusyMode("saving");
+    const result = await savePreferences(toPayload(data.setup, false));
+    setBusyMode("idle");
+    if (!result.ok) {
+      setChoice(true);
+      setMessage(result.message);
+      return;
+    }
+    setDraft((current) => ({ ...current, planOutdated: false }));
+    onUpdated({ ...data.setup, planOutdated: false });
+    setMessage("Jadwal saat ini dipertahankan.");
   }
 
   async function applyPlanUpdate(mode: "replan" | "new-period") {
@@ -158,12 +186,13 @@ export default function PreferenceEditor({
 
     setBusyMode("idle");
     if (!persisted.ok) {
+      setChoice(true);
       setMessage(persisted.message);
       return;
     }
 
     nextPlan.remoteId = persisted.remotePlanId;
-    const nextSetup: MainSetup = { ...draft, studyPlan: nextPlan };
+    const nextSetup: MainSetup = { ...draft, studyPlan: nextPlan, planOutdated: false };
     setDraft(nextSetup);
     onUpdated(nextSetup, persisted.remotePlanId);
     setMessage(
@@ -355,10 +384,8 @@ export default function PreferenceEditor({
         >
           <button
             type="button"
-            onClick={() => {
-              setChoice(false);
-              setMessage("Jadwal saat ini dipertahankan.");
-            }}
+            disabled={isBusy}
+            onClick={() => void keepCurrentPlan()}
             aria-label="Pertahankan jadwal saat ini dan tutup"
             className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full text-ink/50 transition hover:bg-ink/10 hover:text-ink"
           >

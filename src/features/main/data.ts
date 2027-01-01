@@ -20,6 +20,7 @@ export type MainSetup = {
   evaluations: Record<string, CourseEvaluation>;
   academicEvents: AcademicEvent[];
   studyPlan: StudyPlan;
+  planOutdated: boolean;
 };
 
 export type MainData = {
@@ -157,6 +158,7 @@ if (activeEvents.length !== rawEvents.length) {
       evaluations: (raw.evaluations as Record<string, CourseEvaluation>) ?? {},
       academicEvents: activeEvents,
       studyPlan,
+      planOutdated: raw.planOutdated === true,
     },
   };
 }

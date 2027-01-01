@@ -109,11 +109,17 @@ test("jika percobaan kedua gagal, jadwal AI pertama tetap dipakai", async () => 
   assert.equal(count(await run([answer(FLAT), httpError(500)]), "pra"), 2);
 });
 
-test("mata kuliah pilihan mahasiswa boleh melebihi urutan SAW", async () => {
-  const value = await run([answer(["bi", "bi", "bi", "pra", "pra", "ml"])], {
-    focusCourseId: "bi",
-  });
-  assert.equal(count(value, "bi"), 3);
+test("mata kuliah pilihan boleh melebihi urutan SAW, tetapi tidak melebihi prioritas tertinggi", async () => {
+  const value = await run(
+    [
+      answer(["bi", "bi", "bi", "pra", "pra", "ml"]),
+      answer(["pra", "pra", "pra", "bi", "bi", "ml"]),
+    ],
+    { focusCourseId: "bi" },
+  );
+  assert.equal(count(value, "pra"), 3);
+  assert.equal(count(value, "bi"), 2);
+  assert.match(value.corrections[1] ?? "", /melebihi prioritas tertinggi/);
 });
 
 test("batas pemakaian: menunggu sesuai retry-after, atau berhenti jika terlalu lama", async () => {

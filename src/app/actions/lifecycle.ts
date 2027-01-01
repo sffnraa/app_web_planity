@@ -36,6 +36,8 @@ const preferencesPayloadSchema = z.object({
       notes: z.string(),
     }),
   ).optional(),
+  // true jika preferensi sudah berubah tetapi jadwalnya belum disesuaikan
+  planOutdated: z.boolean().optional(),
 });
 
 export async function savePreferences(input: unknown) {
