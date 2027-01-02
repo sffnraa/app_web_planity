@@ -20,7 +20,7 @@ export function PlanGenerating() {
       <div className="mt-8 space-y-3 rounded-2xl bg-cream p-5">
         <p className="flex items-center gap-3 text-sm text-ink/50">
           <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-coral border-t-transparent" />
-          Menyusun rekomendasi sesi belajar dengan AI, bisa sampai 1 menit
+          Menyusun rekomendasi sesi belajar dengan AI
         </p>
       </div>
     </div>

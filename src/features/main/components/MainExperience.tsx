@@ -9,7 +9,6 @@ import { loadMainData, type MainData } from "@/features/main/data";
 import { persistAdaptedPlan, saveWeeklyEvaluation } from "@/app/actions/adaption";
 import {
   adaptStudyPlan,
-  describePlanChange,
   type WeeklyEvaluation,
 } from "@/features/planning/adaption";
 import { dateInTimeZone, weekStart } from "@/lib/date";
@@ -154,10 +153,7 @@ export default function MainExperience({ view }: { view: MainView }) {
 
     return {
       ok: true,
-      message: [
-        `Jadwalmu diperbarui oleh ${sourceLabel}.`,
-        describePlanChange(currentPlan.sessions, nextPlan.sessions, activeData.setup.courses, today),
-      ].join(" "),
+      message: "Jadwalmu berhasil diperbarui.",
     };
   }
 

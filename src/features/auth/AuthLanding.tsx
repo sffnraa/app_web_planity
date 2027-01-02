@@ -23,11 +23,6 @@ export default function AuthLanding({ onAuthenticated }: { onAuthenticated: () =
             </span>{" "}
             jadwal <span data-reveal-word>belajar yang</span> proporsional
           </h1>
-          <ul className="mt-6 max-w-md space-y-2 text-base leading-7 text-ink/70">
-            <li>Unggah KRS, mata kuliah dan SKS terbaca otomatis.</li>
-            <li>Isi waktu luang dan tingkat pemahamanmu.</li>
-            <li>Dapatkan jadwal belajar 4 minggu sesuai prioritas mata kuliah.</li>
-          </ul>
         </div>
         <div>
           <AuthPanel onAuthenticated={onAuthenticated} />

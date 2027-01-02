@@ -198,12 +198,8 @@ export default function EvaluationStep({
                         value={event.title}
                         onChange={(e) => updateEvent(event.id, { title: e.target.value })}
                         placeholder="Contoh: UTS bab 1–4"
-                        aria-invalid={Boolean(problems.title)}
                         className="mt-1 h-10 w-full rounded-lg border border-ink/15 bg-white px-2 text-sm"
                       />
-                      {problems.title && (
-                        <span className="mt-1 block text-coral">{problems.title}</span>
-                      )}
                     </label>
 
                     <label className="text-xs font-semibold text-ink/60">

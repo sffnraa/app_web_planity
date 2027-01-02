@@ -115,9 +115,9 @@ export default function ScheduleStep({
         <section className="rounded-[1.75rem] border border-ink/15 bg-white/70 p-5 sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold tracking-[-0.03em]">Waktu Belajar Tersedia</h2>
+              <h2 className="text-xl font-bold tracking-[-0.03em]">Waktu Belajar</h2>
               <p className="mt-2 text-sm leading-6 text-ink/60">
-                Pilih waktu kosong yang tersedia sesuai dengan kondisimu.
+                Pilih waktu kosongmu yang dapat digunakan untuk belajar.
               </p>
             </div>
             <Clock3 className="text-coral" size={24} />
@@ -166,7 +166,7 @@ export default function ScheduleStep({
             <p className="font-semibold text-moss">Waktu yang kamu pilih</p>
             <p className="mt-1">{formatMinutesId(usableMinutes)} per minggu tersedia untuk diatur.</p>
             {blockedMinutes > 0 && (
-              <p className="mt-1 text-coral">
+              <p className="mt-1 text-ink/60">
                 {formatMinutesId(blockedMinutes)} tidak dihitung karena bentrok dengan jadwal
                 kuliah.
               </p>

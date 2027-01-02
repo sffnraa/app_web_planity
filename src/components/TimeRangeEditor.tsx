@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { DAYS, type TimeRange } from "@/domain/schedule";
 import { validateTimeRange } from "@/features/onboarding/validation";
@@ -15,6 +16,8 @@ export default function TimeRangeEditor({
   onChange,
   emptyLabel = "Belum ada waktu",
 }: TimeRangeEditorProps) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+
   return (
     <div className="space-y-3">
       {ranges.length === 0 && (
@@ -24,11 +27,18 @@ export default function TimeRangeEditor({
       )}
       {ranges.map((range) => {
         const problem = validateTimeRange(range);
+        const showProblem = Boolean(problem) && editingId !== range.id;
         return (
           <div
             key={range.id}
+            onFocus={() => setEditingId(range.id)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setEditingId((current) => (current === range.id ? null : current));
+              }
+            }}
             className={`grid gap-2 rounded-xl border bg-cream/70 p-3 sm:grid-cols-[1fr_.8fr_.8fr_auto] sm:items-end ${
-              problem ? "border-coral" : "border-ink/10"
+              showProblem ? "border-coral" : "border-ink/10"
             }`}
           >
             <label className="text-xs font-semibold text-ink/60">
@@ -88,7 +98,7 @@ export default function TimeRangeEditor({
             >
               <Trash2 size={16} />
             </button>
-            {problem && (
+            {showProblem && (
               <p role="alert" className="text-xs font-semibold text-coral sm:col-span-4">
                 {problem}
               </p>

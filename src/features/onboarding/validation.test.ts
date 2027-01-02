@@ -56,9 +56,9 @@ test("jam terbalik ditolak dan kuliah bentrok terdeteksi", () => {
   );
 });
 
-test("agenda lewat atau tanpa judul ditolak", () => {
+test("agenda lewat ditolak dan judul agenda bersifat opsional", () => {
   assert.ok(validateAcademicEvent(event({ date: "2020-01-01" }), TODAY).date);
-  assert.ok(validateAcademicEvent(event({ title: "" }), TODAY).title);
+  assert.deepEqual(validateAcademicEvent(event({ title: "" }), TODAY), {});
   assert.deepEqual(validateAcademicEvent(event({ date: TODAY }), TODAY), {});
 });
 

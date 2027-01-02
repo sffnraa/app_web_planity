@@ -77,7 +77,7 @@ export default function PreferenceEditor({
       validateSchedule(draft.classSchedules, draft.availability) ??
       (draft.academicEvents.every((event) => isAcademicEventValid(event, today))
         ? null
-        : "Lengkapi judul dan tanggal agenda dulu. Tanggalnya tidak boleh sudah lewat.");
+        : "Periksa tanggal agenda dulu. Tanggalnya tidak boleh sudah lewat.");
     if (problem) {
       setMessage(problem);
       return;
@@ -216,7 +216,7 @@ export default function PreferenceEditor({
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <div>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-bold">Waktu belajar tersedia</h3>
+            <h3 className="text-sm font-bold">Waktu belajar</h3>
             <button
               type="button"
               onClick={() =>

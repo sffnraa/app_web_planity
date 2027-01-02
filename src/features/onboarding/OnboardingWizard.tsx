@@ -75,7 +75,7 @@ export default function OnboardingWizard({
     step === 0
       ? courses.length > 0 && krsMeta?.krsExtraction.status === "completed"
         ? null
-        : "Unggah KRS dulu untuk melanjutkan."
+        : ""
       : step === 1
         ? validateCourses(courses)
         : step === 2
@@ -301,7 +301,7 @@ export default function OnboardingWizard({
     <OnboardingShell
       step={step}
       canMove={canMove}
-      hint={stepProblem}
+      hint={step === 4 && stepProblem?.startsWith("Belum dinilai:") ? null : stepProblem}
       onBack={() => setStep((s) => Math.max(0, s - 1))}
       onNext={() => void handleNext()}
       onLogout={onLogout}

@@ -123,7 +123,7 @@ export default function SummaryStep({
           onEdit={() => onEdit(3)}
         />
         <SummaryCard
-          title="Waktu Tersedia"
+          title="Waktu Belajar"
           className="sm:col-span-2"
           value={`${formatMinutesId(availabilityMinutes)} per minggu`}
           onEdit={() => onEdit(2)}

@@ -101,7 +101,6 @@ export default function CoursesStep({
 }: CoursesStepProps) {
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [removed, setRemoved] = useState<{ course: Course; index: number } | null>(null);
 
   const totalCredits = courses.reduce((sum, course) => sum + course.credits, 0);
 
@@ -112,20 +111,10 @@ export default function CoursesStep({
     onChangeCourses(next);
     setEditing(null);
     setAdding(false);
-    setRemoved(null);
   }
 
   function removeCourse(course: Course) {
-    setRemoved({ course, index: courses.findIndex((item) => item.id === course.id) });
     onChangeCourses(courses.filter((item) => item.id !== course.id));
-  }
-
-  function undoRemove() {
-    if (!removed) return;
-    const next = [...courses];
-    next.splice(removed.index, 0, removed.course);
-    onChangeCourses(next);
-    setRemoved(null);
   }
 
   return (
@@ -200,22 +189,6 @@ export default function CoursesStep({
           </div>
         )}
       </div>
-
-      {removed && (
-        <div
-          role="status"
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-sand p-3 text-sm"
-        >
-          <span>{removed.course.name} dihapus.</span>
-          <button
-            type="button"
-            onClick={undoRemove}
-            className="min-h-9 rounded-lg px-3 font-semibold text-moss underline underline-offset-4"
-          >
-            Urungkan
-          </button>
-        </div>
-      )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-moss p-5 text-cream">
         <p className="font-semibold">

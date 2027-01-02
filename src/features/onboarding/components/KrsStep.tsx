@@ -46,7 +46,7 @@ export default function KrsStep({ supabase, semesterId, onCompleted, onRejected 
   const [error, setError] = useState("");
   const [warning, setWarning] = useState("");
   const [processing, setProcessing] = useState(false);
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(0); 
 
   const extractionService = useMemo(() => new KrsExtractionService(), []);
 

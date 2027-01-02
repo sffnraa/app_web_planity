@@ -46,7 +46,7 @@ export function validateSchedule(
   classSchedules: Record<string, TimeRange[]>,
   availability: TimeRange[],
 ): string | null {
-  if (availability.length === 0) return "Tambahkan minimal satu waktu belajar.";
+  if (availability.length === 0) return "";
   const invalid = [...Object.values(classSchedules).flat(), ...availability].some(
     (range) => validateTimeRange(range) !== null,
   );
@@ -80,9 +80,8 @@ export function findClassConflicts(
 export function validateAcademicEvent(
   event: AcademicEvent,
   today: string,
-): { title?: string; date?: string } {
+): { date?: string } {
   return {
-    ...(event.title.trim() ? {} : { title: "Judul agenda wajib diisi." }),
     ...(!event.date
       ? { date: "Tanggal wajib diisi." }
       : event.date < today
